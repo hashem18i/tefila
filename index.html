@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddur Edot HaMizrach</title>
+    <!-- Error Reporter -->
+    <script>
+        window.onerror = function (msg, url, line) {
+            var div = document.createElement('div');
+            div.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:99999;padding:10px;font-family:monospace;border-bottom:2px solid black;';
+            div.innerText = '⚠️ ERROR: ' + msg + ' (Line ' + line + ')';
+            document.body.appendChild(div);
+        };
+    </script>
+    <link rel="stylesheet" href="css/styles_v2.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Inline Critical CSS -->
+    <style>
+        /* Force visibility defaults */
+        body {
+            background-color: #F1E9D2;
+            color: #2c1810;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <header class="navbar glass">
+            <button id="back-btn" class="hidden" aria-label="Go Back" onclick="window.goHome()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+            </button>
+            <div class="logo-area">
+                <span class="logo-icon">📖</span>
+                <div class="title-group">
+                    <h1 id="page-title">Siddur Edot HaMizrach</h1>
+                    <span class="copyright-header">© 2026 Eliahou Roffe</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="theme-btn" onclick="window.toggleTheme()" aria-label="Toggle Theme">🌙</button>
+                <button id="font-plus" onclick="window.adjustFont(0.1)" aria-label="Increase Font">A+</button>
+                <button id="font-minus" onclick="window.adjustFont(-0.1)" aria-label="Decrease Font">A-</button>
+                <button id="align-btn" onclick="window.toggleAlign()" aria-label="Toggle Alignment">↔️</button>
+                <button id="width-btn" onclick="window.toggleWidth()" aria-label="Toggle Width">↔</button>
+            </div>
+        </header>
+
+        <main id="main-container" class="content-area">
+            <!-- Home -->
+            <section id="home-view" class="view active">
+                <div class="hero">
+                    <h2>Welcome</h2>
+                    <p id="current-date">Today's Date</p>
+                </div>
+                <div class="grid-menu">
+                    <button class="card glass-card" onclick="window.setupView('shacharit')">
+                        <span class="icon">☀️</span>
+                        <h3>Shacharit</h3>
+                        <p>Morning Service</p>
+                    </button>
+                    <button class="card glass-card" onclick="window.setupView('mincha')">
+                        <span class="icon">🌤️</span>
+                        <h3>Mincha</h3>
+                        <p>Afternoon Service</p>
+                    </button>
+                    <button class="card glass-card" onclick="window.setupView('arvit')">
+                        <span class="icon">🌙</span>
+                        <h3>Arvit</h3>
+                        <p>Evening Service</p>
+                    </button>
+                    <button class="card glass-card" onclick="window.setupView('calendar')">
+                        <span class="icon">📅</span>
+                        <h3>Calendar</h3>
+                        <p>Zmanim & Holidays</p>
+                    </button>
+                    <button class="card glass-card featured" onclick="window.setupView('store')">
+                        <span class="icon">👕</span>
+                        <h3>Merch Store</h3>
+                        <p>Custom T-Shirts & More</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Prayer View -->
+            <section id="prayer-view" class="view hidden">
+                <div class="prayer-content-wrapper glass-card">
+                    <div id="prayer-text" class="hebrew-text" dir="rtl"></div>
+                </div>
+            </section>
+
+            <!-- Other Views -->
+            <section id="calendar-view" class="view hidden">
+                <div class="glass-card">
+                    <h2>Calendar</h2>
+                    <p>Coming Soon</p>
+                </div>
+            </section>
+            <!-- About View -->
+            <section id="about-view" class="view hidden">
+                <div class="glass-card">
+                    <h2>About Me</h2>
+                    <p style="margin-bottom: 15px;">Hi, I'm <strong>Eliahou Roffe</strong>.</p>
+                    <p style="margin-bottom: 15px;">I am a 16-year-old developer with a passion for technology and
+                        creating useful things for the community. I built this Siddur app to make prayer text accessible
+                        to everyone.</p>
+                    <p>If you'd like to support my work, please visit the Store/Donate link!</p>
+                </div>
+            </section>
+            <section id="contact-view" class="view hidden">
+                <div class="glass-card">
+                    <h2>Contact Me</h2>
+                    <p style="margin-bottom: 20px;">Have questions, feedback, or requesting a feature? Feel free to
+                        reach out!</p>
+                    <p><strong>Email:</strong> <a href="mailto:eliahou.roffe@gmail.com"
+                            class="accent-link">eliahou.roffe@gmail.com</a></p>
+                    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px;">(Clicking the email will open your
+                        mail app)</p>
+                </div>
+            </section>
+            <section id="faq-view" class="view hidden">
+                <div class="glass-card">
+                    <h2>FAQ</h2>
+                    <details style="margin-bottom: 10px;">
+                        <summary style="cursor:pointer; font-weight:bold;">Is this app free?</summary>
+                        <p style="margin-top:5px;">Yes, completely free.</p>
+                    </details>
+                    <details>
+                        <summary style="cursor:pointer; font-weight:bold;">Which nusach is this?</summary>
+                        <p style="margin-top:5px;">Edot HaMizrach.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer glass">
+            <div class="footer-links">
+                <a href="#" onclick="window.setupView('about'); return false;">About Me</a>
+                <a href="#" onclick="window.setupView('contact'); return false;">Contact</a>
+                <a href="#" onclick="window.setupView('faq'); return false;">FAQ</a>
+                <a href="https://elit-express.square.site" target="_blank" class="accent-link">Merch/Donate</a>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.6;">© 2026 Eliahou Roffe</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/calendar_data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
