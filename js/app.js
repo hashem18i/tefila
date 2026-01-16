@@ -131,10 +131,7 @@ try {
 
             // Nav Bar
             let nav = '';
-            const navItems = processed.sections; // .filter(s => s.isMajor) ?? logic inside formatPrayerText
-            // Wait, formatPrayerText filters sections? No, it pushes to sections only if isMajor?
-            // Let's check formatPrayerText above.
-            // Yes: `if (isMajor) sections.push(...)`. So sections array IS curated.
+            const navItems = processed.sections;
 
             if (navItems.length > 0) {
                 nav = '<div class="prayer-nav">' + navItems.map(s =>
@@ -145,11 +142,15 @@ try {
             container.innerHTML = nav + `<div class="prayer-content">${processed.html}</div>`;
 
             // Reapply settings
-            if (window.appState.isCentered) window.toggleAlign(); // Toggle twice to reset? No just re-add class
             if (window.appState.isCentered) document.querySelector('.prayer-content').classList.add('text-center');
 
             window.scrollTo(0, 0);
 
+        } else if (viewId === 'calendar') {
+            const el = document.getElementById('calendar-view');
+            el.classList.remove('hidden'); el.classList.add('active');
+            document.getElementById('page-title').textContent = 'Hillula Calendar';
+            window.renderCalendar();
         } else {
             // Generic
             const el = document.getElementById(viewId + '-view');
@@ -165,6 +166,40 @@ try {
         document.getElementById('back-btn').classList.add('hidden');
         document.getElementById('page-title').textContent = 'Siddur Edot HaMizrach';
     };
+
+    window.renderCalendar = function () {
+        if (!window.RABBI_CALENDAR) return;
+        const container = document.getElementById('calendar-content');
+        if (!container || container.innerHTML.trim() !== '') return; // Already rendered (or not empty)
+
+        let html = '';
+        window.RABBI_CALENDAR.forEach(rabbi => {
+            html += `
+                <div class="rabbi-card">
+                    <h3>${rabbi.name}</h3>
+                    <div class="rabbi-date">🕯️ ${rabbi.date}</div>
+                    <div class="rabbi-location">📍 ${rabbi.location}</div>
+                    <p class="rabbi-desc">${rabbi.description}</p>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    };
+
+    window.scrollToTop = function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Scroll Listener for Back to Top
+    window.addEventListener('scroll', function () {
+        const btn = document.getElementById('back-to-top');
+        if (!btn) return;
+        if (window.scrollY > 300) {
+            btn.classList.remove('hidden');
+        } else {
+            btn.classList.add('hidden');
+        }
+    });
 
     // Init
     document.addEventListener('DOMContentLoaded', function () {

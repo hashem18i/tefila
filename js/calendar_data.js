@@ -7,7 +7,7 @@
 // Don't forget the comma at the end of each line!
 // ==========================================
 
-const RABBI_CALENDAR = [
+window.RABBI_CALENDAR = [
     {
         name: "Rabbi Yisrael Abuhatzeira (Baba Sali)",
         date: "4 Shevat",
